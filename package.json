@@ -1,0 +1,24 @@
+{
+  "name": "react-19-use-suspense-experiments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible experiments for the React 19 Deep Dive, Part 7: use()",
+  "scripts": {
+    "all": "node run.mjs",
+    "exp": "node run.mjs",
+    "cache-tests": "node cache-tests/rejected-entries-survive.mjs && node cache-tests/soft-cap-growth.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-error-boundary": "6.1.6"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}

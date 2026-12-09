@@ -1,0 +1,8 @@
+
+> react-19-use-suspense-experiments@1.0.0 cache-tests
+> node cache-tests/rejected-entries-survive.mjs && node cache-tests/soft-cap-growth.mjs
+
+rejected kept after 60 inserts: true
+after invalidate, new promise: true
+120 pending all kept: true
+100 rejected + 20 fulfilled -> cache size 101

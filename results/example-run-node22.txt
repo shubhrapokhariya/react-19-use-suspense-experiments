@@ -1,0 +1,231 @@
+> react-19-use-suspense-experiments@1.0.0 all
+> node run.mjs
+
+
+==================== e1.jsx ====================
+React 19.3.1
+
+## E1 stable module-level promise
+ initial: <p>loading</p>
+ after 1000ms: <h1>Ada</h1>
+ fetch calls: 0
+--- E1 stable module-level promise console (3 msgs, 1 unique) ---
+[console.error] The current testing environment is not configured to support act(...)
+
+## E2 use(fetch()) in render
+ initial: <p>loading</p>
+ after 1500ms: <p>loading</p>
+ fetch calls: 3
+--- E2 use(fetch()) in render console (3 msgs, 1 unique) ---
+[console.error] The current testing environment is not configured to support act(...)
+
+## E3 async fn in render
+ initial: <p>loading</p>
+ after 1500ms: <p>loading</p>
+ fetch calls: 3
+--- E3 async fn in render console (4 msgs, 1 unique) ---
+[console.error] The current testing environment is not configured to support act(...)
+
+## E4 .then on cached promise
+ initial: <p>loading</p>
+ after 1500ms: <h1>Ada</h1>
+ fetch calls: 1
+--- E4 .then on cached promise console (5 msgs, 2 unique) ---
+[console.error] The current testing environment is not configured to support act(...)
+[console.error] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+
+## E4b cached promise (fixed)
+ initial: <p>loading</p>
+ after 500ms: <h1>Ada</h1>
+ fetch calls: 1
+--- E4b cached promise (fixed) console (3 msgs, 1 unique) ---
+[console.error] The current testing environment is not configured to support act(...)
+
+==================== e1b.jsx ====================
+React 19.3.1 NODE_ENV undefined
+
+## E2 use(fetch()) in render
+ 250ms:fallback(fetches=6) | 500ms:fallback(fetches=8) | 750ms:fallback(fetches=10) | 1000ms:fallback(fetches=13) | 1250ms:fallback(fetches=15) | 1500ms:fallback(fetches=18) | 1750ms:fallback(fetches=20) | 2000ms:fallback(fetches=23) | 2250ms:fallback(fetches=25) | 2500ms:fallback(fetches=28) | 2750ms:fallback(fetches=30) | 3000ms:fallback(fetches=32) | 3250ms:fallback(fetches=35)
+--- E2 use(fetch()) in render console (0 msgs, 0 unique) ---
+
+## E3 async fn in render
+ 250ms:fallback(fetches=4) | 500ms:fallback(fetches=6) | 750ms:fallback(fetches=9) | 1000ms:fallback(fetches=11) | 1250ms:fallback(fetches=13) | 1500ms:fallback(fetches=16) | 1750ms:fallback(fetches=18) | 2000ms:fallback(fetches=20) | 2250ms:fallback(fetches=23) | 2500ms:fallback(fetches=25) | 2750ms:fallback(fetches=28) | 3000ms:fallback(fetches=30) | 3250ms:fallback(fetches=32)
+--- E3 async fn in render console (0 msgs, 0 unique) ---
+
+## E4 .then on cached promise
+ 250ms:fallback(fetches=1) | 500ms:DATA(fetches=1) | 750ms:DATA(fetches=1) | 1000ms:DATA(fetches=1) | 1250ms:DATA(fetches=1) | 1500ms:DATA(fetches=1) | 1750ms:DATA(fetches=1) | 2000ms:DATA(fetches=1) | 2250ms:DATA(fetches=1) | 2500ms:DATA(fetches=1) | 2750ms:DATA(fetches=1) | 3000ms:DATA(fetches=1) | 3250ms:DATA(fetches=1)
+--- E4 .then on cached promise console (1 msgs, 1 unique) ---
+[console.error] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+
+## E2-slow use(fetch()) 400ms
+ 250ms:fallback(fetches=2) | 500ms:fallback(fetches=3) | 750ms:fallback(fetches=3) | 1000ms:fallback(fetches=4) | 1250ms:fallback(fetches=5) | 1500ms:fallback(fetches=5) | 1750ms:fallback(fetches=6) | 2000ms:fallback(fetches=7) | 2250ms:fallback(fetches=7) | 2500ms:fallback(fetches=8) | 2750ms:fallback(fetches=9) | 3000ms:fallback(fetches=9) | 3250ms:fallback(fetches=10)
+--- E2-slow use(fetch()) 400ms console (0 msgs, 0 unique) ---
+
+==================== e2.jsx ====================
+
+## E2 10s, 100ms latency
+ 2000ms:fallback(fetches=21) | 4000ms:fallback(fetches=40) | 6000ms:fallback(fetches=58) | 8000ms:fallback(fetches=77) | 10000ms:fallback(fetches=95)
+--- E2 10s, 100ms latency console (0 msgs, 0 unique) ---
+
+## E2 0ms timer
+ 1000ms:DATA(fetches=14) | 2000ms:DATA(fetches=14)
+--- E2 0ms timer console (1 msgs, 1 unique) ---
+[console.error] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+
+## E2 microtask Promise.resolve
+ 1000ms:DATA(fetches=3) | 2000ms:DATA(fetches=3)
+--- E2 microtask Promise.resolve console (1 msgs, 1 unique) ---
+[console.error] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+
+## E4 rerender: after mount <h1>Ada 0</h1>
+ states seen during 3 re-renders: <h1 style="display: none !important;">Ada 0</h1><p>loading</p> || <h1 style="">Ada 2</h1> || <h1 style="display: none !important;">Ada 2</h1><p>loading</p>
+--- E4 rerender console (4 msgs, 1 unique) ---
+[console.error] A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework.
+
+## E5 cached promise re-render states: <h1>Ada 0</h1> || <h1>Ada 1</h1> || <h1>Ada 2</h1> || <h1>Ada 3</h1>
+--- E5 console (0 msgs, 0 unique) ---
+
+==================== e3.jsx ====================
+  onCaughtError: Kitchen closed
+## E6 rejected: <p>loading</p> -> <p>error-ui</p>
+--- E6 console (0 msgs, 0 unique) ---
+  onUncaughtError: Kitchen closed 2
+## E6b no boundary: ""
+--- E6b console (0 msgs, 0 unique) ---
+## E7 try/catch pending promise: <p>caught:Suspense Exception: This is not a real error! It's an implementation detail of `</p> -> <p>caught:Suspense Exception: This is not a real error! It's an implementation detail of `</p>
+--- E7 console (1 msgs, 1 unique) ---
+[console.error] `use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.
+## E7b try/catch rejected: <p>caught:Suspense Exception: This is not a real error! It's an implementation detail of `use` to interrupt the current render. You must either rethrow it immediately, or move the `use` call outside of the `try/catch` block. Capturing without rethrowing will lead to unexpected behavior.
+
+To handle async errors, wrap your component in an error boundary, or call the promise's `.catch` method and pass the result to `use`.</p>
+--- E7b console (1 msgs, 1 unique) ---
+[console.error] `use` was called from inside a try/catch block. This is not allowed and can lead to unexpected behavior. To handle errors triggered by `use`, wrap your component in a error boundary.
+## E8 plain: 50ms after switch: <div data-pending="false"><h1 style="display: none !important;">user-1</h1><p>loading</p></div>
+   after settle: <div data-pending="false"><h1 style="">user-2</h1></div>
+## E8 transition: 50ms after switch: <div data-pending="true"><h1>user-1</h1></div>
+   after settle: <div data-pending="false"><h1>user-3</h1></div>
+--- E8 console (0 msgs, 0 unique) ---
+## E9 use(Context) after early return: <b>dark</b>
+--- E9 console (0 msgs, 0 unique) ---
+## E9b useContext after early return: <b>dark</b>
+--- E9b console (0 msgs, 0 unique) ---
+## E9c promise in context: <h1>Ada</h1>
+--- E9c console (0 msgs, 0 unique) ---
+
+==================== e4.jsx ====================
+## E10 first attempt: <p>loading</p>
+   30ms after retry: <p>loading</p>
+   after retry settles: <h1>User 7</h1> fetch calls: 2
+--- E10 console (0 msgs, 0 unique) ---
+## E10b first: <p>loading</p>
+   after reset w/o invalidate: <p>failed</p> calls 1
+--- E10b console (2 msgs, 1 unique) ---
+[console.error] %o
+
+%s
+
+%s
+ 503 The above error occurred in the <Profile> component. React will try to recreate this component tree from scratch using the error boundary you provided, y.
+## E11 120 pending inserts -> size 120 (pending are never evicted)
+   after settle + 1 insert -> size 50
+   same key returns same promise: true
+## E14 bypass use via status: <p>loading</p>
+--- E14 console (1 msgs, 1 unique) ---
+[console.error] This library called use() to suspend in a previous render but did not call use() when it finished. This indicates an incorrect use of use(). Learn more: https://react.dev/warnings/conditional-use-of-use
+
+==================== e5.jsx ====================
+## reveal time for 100ms promise: 335 ms <i>fb</i> -> <b>A</b>
+## already-resolved plain promise states: <i>fb</i> -> <b>B</b>
+## already-resolved with status states: <b>C</b>
+## nav WITHOUT hover preload:  408 ms <i>fb</i> -> <h1>user-2</h1>
+## nav WITH hover preload (450ms hover):  4 ms <h1>user-3</h1>
+## E10 retry: before click <i>fb</i> -> <p>failed</p>
+   after click <i>fb</i> -> <h1>User 7</h1> requests: 2
+--- e5 console (1 msgs, 1 unique) ---
+[console.error] %o
+
+%s
+
+%s
+ 503 Service Unavailable The above error occurred in the <P> component. React will try to recreate this component tree from scratch using the error boundary you provided, y.
+## E14 bypass: <i>fb</i> -> <p>v</p>
+--- E14 console (1 msgs, 1 unique) ---
+[console.error] This library called use() to suspend in a previous render but did not call use() when it finished. This indicates an incorrect use of use(). Learn more: https://react.dev/warnings/conditional-use-of-use
+
+==================== e7.jsx ====================
+C1 120 pending -> size 120
+C2 after all settle + 1 -> size 50
+C3 same key same promise: true
+C4 first load (rejects): <div data-pending="false"><i>fb</i></div> -> <div data-pending="false"><p>failed</p></div> requests 1
+C5 retry: <div data-pending="true"><p>failed</p></div> -> <div data-pending="false"><i>fb</i></div> -> <div data-pending="false"><h1>Ada</h1></div> requests 2
+C6 refresh 50ms in: <div data-pending="true"><h1>Ada</h1></div>
+   settled: <div data-pending="false"><h1>Ada</h1></div> requests 3
+--- cache console (1 msgs, 1 unique) ---
+[console.error] %o
+
+%s
+
+%s
+ 503 The above error occurred in the <Profile> component. React will try to recreate this component tree from scratch using the error boundary you provided, y.
+
+==================== e8.jsx ====================
+tanstack 50ms <i>fb</i>
+tanstack later <h1>Ada</h1> queryFn calls 1
+--- tq console (0 msgs, 0 unique) ---
+
+==================== e9.jsx ====================
+  bailout cause: Reads the saved theme from localStorage.
+no cookie  -> <template data-dgst="" data-msg="Switched to client rendering because a component requested it." data-cstck="
+    at ThemeBadge (<repo>
+with cookie-> <p>theme: dark</p>
+no Suspense-> SHELL ERROR: The server render could not complete because client rendering was requested outside a Suspense boundary. See this error's cause for additional deta
+
+==================== e10.jsx ====================
+bare client comp SSR: <p>profile</p> getUser calls = 1
+browser() + outer Suspense: <template data-dgst="" data-msg="Switched to client rendering because a component requested it." data-cstck="
+    at ProfilePage (<repo>\.build\e10.cjs:75:24)
+    at Suspense (&lt;anonymous&gt;)"></template><p>skeleton</p> getUser calls = 0
+
+==================== e11.jsx ====================
+server HTML contains fallback: true | contains client content: false
+after hydration: <p>client content</p>
+use(browser()) returned in the browser: undefined
+onRecoverableError calls: 0 []
+--- e11 console (0 msgs, 0 unique) ---
+
+==================== e12.jsx ====================
+SERVER onError: [ 'kitchen fire' ]
+SERVER HTML has fallback: true | has Error Boundary UI: false
+SERVER client-render marker: true
+CLIENT retry succeeds: DOM after hydration: <main><p>cooked</p></main> | onRecoverableError calls: 1
+CLIENT retry fails too: DOM after hydration: <main><p>BOUNDARY</p></main> | onRecoverableError calls: 1
+--- e12 console (12 msgs, 2 unique) ---
+[console.error] Detected multiple renderers concurrently rendering the same context provider. This is currently unsupported.
+[console.error] %o
+
+%s
+
+%s
+ still on fire The above error occurred in the <C> component. React will try to recreate this component tree from scratch using the error boundary you provided, y.
+
+==================== e13.jsx ====================
+server: skeleton only: true | getUser calls on server: 0
+after hydration + load: true | requests: 1 | onRecoverableError: 0
+refresh 40ms in, old data still visible: true | button text: Refreshing…
+refresh settled, requests: 2
+after failed refresh: error UI
+after retry: Ada rendered | requests: 4
+
+==================== e14.jsx ====================
+A cached loader call in render : requests in 3000ms = 1 | on screen: <p>USER</p>
+B pending entry evicted (lookup in render): requests in 3000ms = 28 | on screen: <i>LOADING</i>
+C rejected entry deleted (lookup in render): requests in 3000ms = 28 | on screen: <i>LOADING</i>
+D rejected entry deleted (Promise held in parent state): requests in 3000ms = 1 | on screen: <b>ERROR</b>
+--- e14 console (0 msgs, 0 unique) ---
+
+==================== e15.jsx ====================
+keyed   boundary, no hover   : 422ms to content | fallback shown: true
+keyed   boundary, hover first: 5ms to content | fallback shown: false
+unkeyed boundary, no hover   : 408ms to content | fallback shown: false
+unkeyed boundary, hover first: 2ms to content | fallback shown: false
+--- e15 console (0 msgs, 0 unique) ---
